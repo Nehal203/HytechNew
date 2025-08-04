@@ -230,10 +230,10 @@ const Coaching = () => {
                       </div>
                     </div>
 
-                    <button className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center space-x-2">
+                    {/* <button className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center space-x-2">
                       <span>Enroll Now</span>
                       <ArrowRight className="h-4 w-4" />
-                    </button>
+                    </button> */}
                   </div>
                 </motion.div>
               );

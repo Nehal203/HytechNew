@@ -3,15 +3,16 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { 
-  Plane, 
-  Globe, 
-  Users, 
-  MapPin, 
-  Heart, 
-  Briefcase, 
+import {
+  Plane,
+  Globe,
+  Users,
+  MapPin,
+  Heart,
+  Briefcase,
   Home,
-  ArrowRight 
+  ArrowRight,
+  GraduationCap
 } from 'lucide-react';
 
 const Services = () => {
@@ -98,24 +99,16 @@ const Services = () => {
           </p>
         </motion.div>
 
-        {/* Services Carousel */}
-        <div className="relative overflow-hidden">
-          <motion.div
-            className="flex space-x-6"
-            animate={{ x: hoveredCard ? 0 : '-100%' }}
-            transition={{ 
-              duration: hoveredCard ? 0 : 30,
-              ease: hoveredCard ? 'easeOut' : 'linear',
-              repeat: hoveredCard ? 0 : Infinity
-            }}
-            onMouseEnter={() => setHoveredCard(0)}
-            onMouseLeave={() => setHoveredCard(null)}
+        {/* Services Auto Scrolling Carousel */}
+        <div className="relative overflow-hidden group">
+          <div
+            className="flex space-x-6 animate-scroll-x pause-on-hover"
+            style={{ width: 'calc(200% + 24px)' }}
           >
-            {/* Duplicate services for seamless loop */}
             {[...services, ...services].map((service, index) => {
               const Icon = service.icon;
               const isHovered = hoveredCard !== null && (index % services.length) === hoveredCard;
-              
+
               return (
                 <motion.div
                   key={`${service.id}-${index}`}
@@ -123,11 +116,12 @@ const Services = () => {
                     isHovered ? 'transform scale-105 z-10' : ''
                   }`}
                   onMouseEnter={() => setHoveredCard(index % services.length)}
+                  onMouseLeave={() => setHoveredCard(null)}
                   whileHover={{ y: -10 }}
                 >
                   <div className={`h-full p-8 text-white relative ${service.color}`}>
                     <div className="absolute inset-0 bg-gradient-to-br from-black/20 to-black/40" />
-                    
+
                     <div className="relative z-10 h-full flex flex-col">
                       <div className="mb-6">
                         <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
@@ -144,27 +138,27 @@ const Services = () => {
                       <motion.div
                         className="flex-1"
                         initial={{ opacity: 0, height: 0 }}
-                        animate={{ 
-                          opacity: isHovered ? 1 : 0, 
-                          height: isHovered ? 'auto' : 0 
+                        animate={{
+                          opacity: isHovered ? 1 : 0,
+                          height: isHovered ? 'auto' : 0
                         }}
                         transition={{ duration: 0.3 }}
                       >
                         <p className="text-white/90 mb-6 leading-relaxed">
                           {service.fullDesc}
                         </p>
-                        
-                        <button className="inline-flex items-center space-x-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-6 py-3 rounded-full transition-all duration-200">
+
+                        {/* <button className="inline-flex items-center space-x-2 bg-white/20 hover:bg-white/30 backdrop-blur-sm px-6 py-3 rounded-full transition-all duration-200">
                           <span>Learn More</span>
                           <ArrowRight className="h-4 w-4" />
-                        </button>
+                        </button> */}
                       </motion.div>
                     </div>
                   </div>
                 </motion.div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
 
         {/* CTA Section */}
@@ -174,7 +168,7 @@ const Services = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <button 
+          <button
             className="inline-flex items-center space-x-2 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
             onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
           >
@@ -186,8 +180,5 @@ const Services = () => {
     </section>
   );
 };
-
-// Add missing import
-import { GraduationCap } from 'lucide-react';
 
 export default Services;

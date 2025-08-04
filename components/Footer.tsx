@@ -1,254 +1,163 @@
 'use client';
 
+import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  GraduationCap, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Facebook, 
-  Twitter, 
-  Instagram, 
+import {
+  GraduationCap,
+  MapPin,
+  Phone,
+  Mail,
+  Facebook,
+  Twitter,
+  Instagram,
   Linkedin,
   Youtube,
-  ArrowUp
+  ArrowUp,
 } from 'lucide-react';
+import styled, { keyframes } from 'styled-components';
+
+// Scrolling Animation
+const scrollLeft = keyframes`
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
+
+const Wrapper = styled.div`
+  width: 100%;
+  overflow: hidden;
+  background-color: #1a1a2e;
+  height: 160px;
+  display: flex;
+  align-items: center;
+`;
+
+const ScrollingText = styled.div`
+  display: flex;
+  white-space: nowrap;
+  font-size: 10vw;
+  color: white;
+  animation: ${scrollLeft} 190s linear infinite;
+  width: max-content;
+`;
+
+const Content = styled.div`
+  padding-right: 2rem;
+  user-select: none;
+`;
 
 const Footer = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const quickLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'Coaching', href: '#coaching' },
-    { name: 'Countries', href: '#countries' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Contact Us', href: '#contact' }
-  ];
-
-  const services = [
-    'Student Visa',
-    'Extension Visa',
-    'Visitor Visa',
-    'Tourist Visa',
-    'Super Visa',
-    'Work Visa',
-    'Permanent Visa'
-  ];
-
-  const countries = [
-    'United States',
-    'United Kingdom',
-    'Canada',
-    'Australia',
-    'New Zealand',
-    'Europe'
-  ];
-
-  const socialLinks = [
-    { icon: Facebook, href: '#', color: 'hover:text-blue-600' },
-    { icon: Twitter, href: '#', color: 'hover:text-blue-400' },
-    { icon: Instagram, href: '#', color: 'hover:text-pink-500' },
-    { icon: Linkedin, href: '#', color: 'hover:text-blue-700' },
-    { icon: Youtube, href: '#', color: 'hover:text-red-600' }
-  ];
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const text = 'Hytech Education \u00A0';
 
   return (
-    <footer className="bg-gray-900 text-white relative">
-      {/* Back to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className="absolute -top-6 left-1/2 -translate-x-1/2 bg-red-500 hover:bg-red-600 text-white p-3 rounded-full shadow-lg transition-all duration-300 transform hover:scale-110"
-      >
-        <ArrowUp className="h-6 w-6" />
-      </button>
+    <footer className="bg-black text-white pt-0">
+      {/* Scrolling Banner */}
+      <Wrapper>
+        <ScrollingText>
+          <Content>{text.repeat(10)}</Content>
+          <Content>{text.repeat(10)}</Content>
+        </ScrollingText>
+      </Wrapper>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        {/* Main Footer Content */}
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mb-12">
-          {/* Company Info */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="p-2 bg-red-500 rounded-lg">
-                <GraduationCap className="h-8 w-8 text-white" />
-              </div>
-              <span className="text-2xl font-bold font-poppins">
-                Hytech Education
-              </span>
-            </div>
-            <p className="text-gray-300 mb-6 leading-relaxed">
-              Your trusted partner for international education. We provide comprehensive visa consulting 
-              and coaching services to help students achieve their global education dreams.
-            </p>
-            
-            {/* Contact Info */}
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <MapPin className="h-5 w-5 text-red-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">
-                  123 Education Street, Business District, City 12345
-                </span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Phone className="h-5 w-5 text-red-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="h-5 w-5 text-red-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">info@hytecheducation.com</span>
-              </div>
-            </div>
-          </motion.div>
+      {/* Main Content */}
+      <div className="py-10 w-full max-w-none">
+        <div className="flex flex-col items-center w-full">
+          {/* Scroll to Top Button */}
 
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-xl font-bold font-poppins mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-gray-300 hover:text-red-400 transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Services */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-xl font-bold font-poppins mb-6">Our Services</h3>
-            <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service}>
-                  <span className="text-gray-300 text-sm hover:text-red-400 transition-colors duration-200 cursor-pointer">
-                    {service}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-
-          {/* Countries & Social */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-xl font-bold font-poppins mb-6">Study Destinations</h3>
-            <ul className="space-y-3 mb-8">
-              {countries.map((country) => (
-                <li key={country}>
-                  <span className="text-gray-300 text-sm hover:text-red-400 transition-colors duration-200 cursor-pointer">
-                    {country}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Social Media */}
-            <div>
-              <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
-              <div className="flex space-x-4">
-                {socialLinks.map((social, index) => {
-                  const Icon = social.icon;
-                  return (
-                    <motion.a
-                      key={index}
-                      href={social.href}
-                      className={`p-2 bg-gray-800 rounded-lg text-gray-300 ${social.color} transition-all duration-200 transform hover:scale-110`}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </motion.a>
-                  );
-                })}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Newsletter Signup */}
-        <motion.div
-          className="border-t border-gray-800 pt-8 mb-8"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-        >
+          {/* Branding + Social */}
           <div className="text-center">
-            <h3 className="text-2xl font-bold font-poppins mb-4">
-              Stay Updated with Latest Opportunities
-            </h3>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Subscribe to our newsletter and get the latest updates on visa requirements, 
-              scholarship opportunities, and educational news.
+            <h2 className="text-3xl font-bold mb-2 text-white">Hytech Education</h2>
+            <p className="text-gray-400 max-w-3xl mx-auto text-sm sm:text-base">
+              Your trusted partner for international education. We provide comprehensive visa consulting and coaching services to help students achieve their global education dreams.
             </p>
-            <div className="flex max-w-md mx-auto">
+            <div className="flex justify-center space-x-5 mt-4 text-gray-400 text-lg">
+              <Facebook className="hover:text-blue-600 transition cursor-pointer" />
+              <Twitter className="hover:text-blue-400 transition cursor-pointer" />
+              <Instagram className="hover:text-pink-500 transition cursor-pointer" />
+              <Linkedin className="hover:text-blue-700 transition cursor-pointer" />
+              <Youtube className="hover:text-red-600 transition cursor-pointer" />
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div className="mt-10 w-full max-w-xl">
+            <h3 className="text-lg font-semibold text-center mb-2">Stay Updated</h3>
+            <form className="flex flex-col sm:flex-row gap-3">
               <input
                 type="email"
-                placeholder="Enter your email address"
-                className="flex-1 px-4 py-3 bg-gray-800 border border-gray-700 rounded-l-lg focus:ring-2 focus:ring-red-500 focus:border-transparent text-white placeholder-gray-400"
+                placeholder="Enter your email"
+                className="flex-1 px-4 py-2 rounded-md text-black focus:outline-none"
               />
-              <button className="bg-red-500 hover:bg-red-600 px-6 py-3 rounded-r-lg font-semibold transition-colors duration-200">
+              <button
+                type="submit"
+                className="bg-red-500 text-white px-5 py-2 rounded-md hover:bg-red-600 transition"
+              >
                 Subscribe
               </button>
+            </form>
+          </div>
+
+          {/* Link Sections */}
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 text-center w-full px-4 md:px-10">
+            <div>
+              <h3 className="text-lg font-semibold mb-2">Quick Links</h3>
+              <ul className="text-gray-400 space-y-1">
+                <li><a href="#home" className="hover:text-white">Home</a></li>
+                <li><a href="#services" className="hover:text-white">Services</a></li>
+                <li><a href="#coaching" className="hover:text-white">Coaching</a></li>
+                <li><a href="#countries" className="hover:text-white">Countries</a></li>
+                <li><a href="#gallery" className="hover:text-white">Gallery</a></li>
+                <li><a href="#contact" className="hover:text-white">Contact Us</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold mb-2">Our Services</h3>
+              <ul className="text-gray-400 space-y-1">
+                <li>Student Visa</li>
+                <li>Extension Visa</li>
+                <li>Visitor Visa</li>
+                <li>Tourist Visa</li>
+                <li>Super Visa</li>
+                <li>Work Visa</li>
+                <li>Permanent Visa</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold mb-2">Contact</h3>
+              <div className="text-gray-400 space-y-2 text-sm">
+                <p className="flex items-center justify-center">
+                  <MapPin className="mr-2 h-5 w-5 text-red-500" />
+                  123 Education Street, Business District, City 12345
+                </p>
+                <p className="flex items-center justify-center">
+                  <Phone className="mr-2 h-5 w-5 text-red-500" />
+                  +1 (555) 123-4567
+                </p>
+                <p className="flex items-center justify-center">
+                  <Mail className="mr-2 h-5 w-5 text-red-500" />
+                  info@hytecheducation.com
+                </p>
+              </div>
             </div>
           </div>
-        </motion.div>
 
-        {/* Bottom Bar */}
-        <motion.div
-          className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <div className="text-gray-400 text-sm mb-4 md:mb-0">
-            © 2024 Hytech Education. All rights reserved.
+          {/* Bottom Info */}
+          <div className="mt-10 text-center text-gray-500 text-sm w-full px-2">
+            <p>© 2024 Hytech Education. All rights reserved.</p>
+            <div className="flex justify-center space-x-4 mt-2">
+              <a href="#" className="hover:text-white">Privacy Policy</a>
+              <a href="#" className="hover:text-white">Terms of Service</a>
+              <a href="#" className="hover:text-white">Cookie Policy</a>
+            </div>
           </div>
-          <div className="flex space-x-6 text-sm">
-            <a href="#" className="text-gray-400 hover:text-red-400 transition-colors duration-200">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-red-400 transition-colors duration-200">
-              Terms of Service
-            </a>
-            <a href="#" className="text-gray-400 hover:text-red-400 transition-colors duration-200">
-              Cookie Policy
-            </a>
-          </div>
-        </motion.div>
+        </div>
       </div>
+
+      {/* Bottom Gradient Bar */}
+      <div className="h-1 bg-gradient-to-r from-red-500 via-yellow-400 to-blue-500 w-full" />
     </footer>
   );
 };

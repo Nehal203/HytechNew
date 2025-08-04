@@ -3,16 +3,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
   Send,
   User,
   MessageSquare,
-  Calendar,
-  CheckCircle
+  Globe,
+  Briefcase,
+  CheckCircle // ✅ Added import for CheckCircle
 } from 'lucide-react';
 
 const Contact = () => {
@@ -24,27 +25,25 @@ const Contact = () => {
     country: '',
     message: ''
   });
+
   const [isSubmitted, setIsSubmitted] = useState(false);
-  
+
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleInputChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    // Here you would typically send the form data to your backend
     console.log('Form submitted:', formData);
     setIsSubmitted(true);
-    
-    // Reset form after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false);
       setFormData({
@@ -86,12 +85,12 @@ const Contact = () => {
   ];
 
   const services = [
-    'Student Visa', 'Extension Visa', 'Visitor Visa', 'Tourist Visa', 
+    'Student Visa', 'Extension Visa', 'Visitor Visa', 'Tourist Visa',
     'Super Visa', 'Work Visa', 'Permanent Visa'
   ];
 
   const countries = [
-    'United States', 'United Kingdom', 'Canada', 'Australia', 
+    'United States', 'United Kingdom', 'Canada', 'Australia',
     'New Zealand', 'Europe', 'Other'
   ];
 
@@ -202,19 +201,22 @@ const Contact = () => {
                     <label className="block text-sm font-semibold text-gray-700 mb-2">
                       Service Interested In
                     </label>
-                    <select
-                      name="service"
-                      value={formData.service}
-                      onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
-                    >
-                      <option value="">Select a service</option>
-                      {services.map((service) => (
-                        <option key={service} value={service}>
-                          {service}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="relative">
+                      <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
+                      <select
+                        name="service"
+                        value={formData.service}
+                        onChange={handleInputChange}
+                        className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 relative"
+                      >
+                        <option value="">Select a service</option>
+                        {services.map((service) => (
+                          <option key={service} value={service}>
+                            {service}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
                 </div>
 
@@ -222,19 +224,22 @@ const Contact = () => {
                   <label className="block text-sm font-semibold text-gray-700 mb-2">
                     Preferred Country
                   </label>
-                  <select
-                    name="country"
-                    value={formData.country}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
-                  >
-                    <option value="">Select a country</option>
-                    {countries.map((country) => (
-                      <option key={country} value={country}>
-                        {country}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
+                    <select
+                      name="country"
+                      value={formData.country}
+                      onChange={handleInputChange}
+                      className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 relative"
+                    >
+                      <option value="">Select a country</option>
+                      {countries.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div>
@@ -265,9 +270,8 @@ const Contact = () => {
             )}
           </motion.div>
 
-          {/* Contact Information & Map */}
+          {/* Contact Info + Map */}
           <div className="space-y-8">
-            {/* Contact Info Cards */}
             <motion.div
               className="grid gap-6"
               initial={{ opacity: 0, x: 50 }}
@@ -306,7 +310,6 @@ const Contact = () => {
               })}
             </motion.div>
 
-            {/* Google Map */}
             <motion.div
               className="bg-white rounded-2xl shadow-lg overflow-hidden"
               initial={{ opacity: 0, y: 30 }}
