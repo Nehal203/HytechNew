@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import {
@@ -13,10 +13,10 @@ import {
   MessageSquare,
   Globe,
   Briefcase,
-  CheckCircle // ✅ Added import for CheckCircle
+  CheckCircle
 } from 'lucide-react';
 
-const Contact = () => {
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -33,14 +33,17 @@ const Contact = () => {
     triggerOnce: true,
   });
 
-  const handleInputChange = (e) => {
+  // Use proper types for event
+  const handleInputChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
     setIsSubmitted(true);
